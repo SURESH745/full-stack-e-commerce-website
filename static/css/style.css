@@ -63,3 +63,19 @@ body{margin:0;color:var(--navy);background:#f7f7f7}
 .toast-success{background:#2ecc71}
 .toast-error{background:#e74c3c}
 .toast-info{background:#2C3E50}
+
+/* Buttons */
+.btn{display:inline-block;padding:.5rem .9rem;border-radius:6px;border:1px solid transparent;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-ghost{background:transparent;border-color:#ddd;color:var(--navy)}
+
+/* Skeleton cards */
+.skeleton-card{background:linear-gradient(90deg,#f6f6f6,#efefef);border-radius:6px;overflow:hidden;position:relative}
+.skeleton-card::after{content:"";display:block;padding-top:60%}
+.skeleton-img{background:linear-gradient(90deg,#eee,#f7f7f7);height:150px}
+
+/* Lightbox / modal */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:3000}
+.lightbox.show{display:flex}
+.lightbox img{max-width:90%;max-height:90%;box-shadow:0 10px 40px rgba(0,0,0,0.6);border-radius:6px}
+.lightbox-close{position:absolute;top:20px;right:24px;font-size:28px;color:#fff;background:transparent;border:none;cursor:pointer}

@@ -127,3 +127,15 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 # Stripe
 STRIPE_SECRET_KEY = config('STRIPE_SECRET_KEY', default='')
 STRIPE_PUBLISHABLE_KEY = config('STRIPE_PUBLISHABLE_KEY', default='')
+STRIPE_WEBHOOK_SECRET = config('STRIPE_WEBHOOK_SECRET', default='')
+
+# Optional: allow DATABASE_URL for Postgres (e.g. from Heroku, Railway, Supabase)
+DATABASE_URL = config('DATABASE_URL', default='')
+if DATABASE_URL:
+    try:
+        import dj_database_url
+        DATABASES['default'] = dj_database_url.parse(DATABASE_URL, conn_max_age=600)
+    except Exception:
+        # dj_database_url not installed; keep default sqlite and warn in logs
+        import logging
+        logging.getLogger(__name__).warning('DATABASE_URL provided but dj_database_url not installed; using sqlite.')

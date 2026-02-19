@@ -74,6 +74,29 @@ $(function(){
     $('#main-image').attr('src', src);
   });
 
+  // Lightbox: open on main image click
+  $(document).on('click', '#main-image', function(){
+    const src = $(this).attr('src') || $(this).data('src');
+    if(!src) return;
+    let $lb = $('#lightbox');
+    if(!$lb.length){
+      $lb = $(`<div id="lightbox" class="lightbox" role="dialog" aria-modal="true"><button class="lightbox-close" id="lightbox-close">×</button><img src="${src}" alt="zoomed image"></div>`).appendTo('body');
+    } else {
+      $lb.find('img').attr('src', src);
+    }
+    $lb.addClass('show');
+  });
+  $(document).on('click', '#lightbox, #lightbox-close', function(e){
+    if(e.target.id === 'lightbox' || e.target.id === 'lightbox-close') $('#lightbox').removeClass('show');
+  });
+  $(document).on('keydown', function(e){ if(e.key === 'Escape') $('#lightbox').removeClass('show'); });
+
+  // Remove skeleton when images load
+  $(document).on('load', 'img', function(){
+    const $card = $(this).closest('.product-card');
+    if($card.hasClass('skeleton-card')) $card.removeClass('skeleton-card');
+  });
+
   // Lazy-load images using IntersectionObserver
   function initLazy(){
     const lazyImages = [].slice.call(document.querySelectorAll('img[data-src]'));

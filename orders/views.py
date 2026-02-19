@@ -3,6 +3,10 @@ from django.conf import settings
 from cart.models import Cart, CartItem
 from .models import Order, OrderItem
 import stripe
+from django.views.decorators.csrf import csrf_exempt
+from django.http import HttpResponse, JsonResponse
+import json
+import logging
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
@@ -43,7 +47,10 @@ def checkout(request):
             success_url=request.build_absolute_uri('/orders/success/'),
             cancel_url=request.build_absolute_uri('/orders/cancel/'),
         )
+        # Link Stripe session to order and mark as processing/pending until webhook confirms payment
         order.stripe_payment_id = session.id
+        order.payment_status = 'pending'
+        order.status = 'processing'
         order.save()
         return redirect(session.url)
 
@@ -57,3 +64,42 @@ def success(request):
 def order_history(request):
     orders = Order.objects.filter(user=request.user) if request.user.is_authenticated else []
     return render(request, 'orders/order_history.html', {'orders': orders})
+
+
+@csrf_exempt
+def stripe_webhook(request):
+    # Verifies incoming Stripe webhook signatures and updates Order status
+    payload = request.body
+    sig_header = request.META.get('HTTP_STRIPE_SIGNATURE', '')
+    endpoint_secret = getattr(settings, 'STRIPE_WEBHOOK_SECRET', '')
+
+    if not endpoint_secret:
+        logging.getLogger(__name__).warning('Stripe webhook received but STRIPE_WEBHOOK_SECRET not configured.')
+        return HttpResponse(status=400)
+
+    try:
+        event = stripe.Webhook.construct_event(payload, sig_header, endpoint_secret)
+    except ValueError:
+        # Invalid payload
+        return HttpResponse(status=400)
+    except stripe.error.SignatureVerificationError:
+        # Invalid signature
+        return HttpResponse(status=400)
+
+    # Handle the checkout.session.completed event
+    if event['type'] == 'checkout.session.completed':
+        session = event['data']['object']
+        stripe_id = session.get('id')
+        try:
+            order = Order.objects.filter(stripe_payment_id=stripe_id).first()
+            if order:
+                order.payment_status = 'paid'
+                order.status = 'completed'
+                order.save()
+                # TODO: send confirmation email here
+        except Exception as e:
+            logging.getLogger(__name__).exception('Error updating order for stripe session: %s', e)
+
+    # You can handle other event types (payment_intent.succeeded, invoice.payment_succeeded, etc.)
+
+    return JsonResponse({'status': 'received'})
