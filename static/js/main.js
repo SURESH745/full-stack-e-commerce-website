@@ -158,4 +158,92 @@ $(function(){
     $('#cart-drawer').hide();
     $('#open-cart').attr('aria-expanded','false');
   });
+
+  // AJAX Product Search & Filtering
+  $('#search-btn').on('click', function(e){
+    e.preventDefault();
+    performSearch();
+  });
+
+  // Also search on Enter in search input
+  $('#search-q').on('keypress', function(e){
+    if(e.which === 13) {
+      e.preventDefault();
+      performSearch();
+    }
+  });
+
+  function performSearch(){
+    const q = $('#search-q').val().trim();
+    const priceMin = $('#price-min').val();
+    const priceMax = $('#price-max').val();
+    const category = $('.cat-btn.active').data('category') || 'all';
+
+    const params = new URLSearchParams();
+    if(q) params.append('q', q);
+    if(category && category !== 'all') params.append('category', category);
+    if(priceMin) params.append('price_min', priceMin);
+    if(priceMax) params.append('price_max', priceMax);
+
+    $.ajax({
+      url: '/api/search/',
+      data: params.toString(),
+      method: 'GET',
+      dataType: 'json',
+      success: function(data){
+        renderSearchResults(data.results);
+      },
+      error: function(){
+        toast('Search failed', 'error');
+      }
+    });
+  }
+
+  function renderSearchResults(products){
+    const grid = $('#product-grid');
+    grid.empty();
+
+    if(products.length === 0){
+      grid.html('<p style="grid-column:1/-1;text-align:center;">No products found.</p>');
+      return;
+    }
+
+    products.forEach(function(p){
+      const card = `
+        <article class="product-card skeleton-card" data-category="${p.category.slug}" role="article">
+          <a href="/products/${p.slug}/" aria-label="View ${p.name}">
+            <div class="skeleton-img">
+              <img class="lazy" data-src="${p.image || '/static/images/placeholder.png'}" src="/static/images/placeholder.png" alt="${p.name}">
+            </div>
+            <h3 class="title">${p.name}</h3>
+          </a>
+          <div class="meta">
+            <p class="price">$${parseFloat(p.price).toFixed(2)}</p>
+          </div>
+        </article>
+      `;
+      grid.append(card);
+    });
+
+    // Re-init lazy loading for new images
+    initLazy();
+    $('#pagination').text(`${products.length} result${products.length === 1 ? '' : 's'}`);
+  }
+
+  // Update active category button when clicked
+  $('.cat-btn').on('click', function(){
+    $('.cat-btn').removeClass('active');
+    $(this).addClass('active');
+    const cat = $(this).data('category');
+    if(cat === 'all'){
+      $('#product-grid .product-card').show();
+    } else {
+      $('#product-grid .product-card').each(function(){
+        const c = $(this).data('category');
+        if(c === cat) $(this).show(); else $(this).hide();
+      });
+    }
+  });
 });
+
+

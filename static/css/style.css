@@ -50,6 +50,17 @@ body{margin:0;color:var(--navy);background:#f7f7f7}
   .cart-drawer-panel{width:92vw}
 }
 
+/* Category & search buttons */
+.cat-btn{background:#f5f5f5;padding:0.5rem 0.8rem;border:1px solid #ddd;border-radius:4px;margin-right:0.5rem;margin-bottom:0.5rem;cursor:pointer;font-size:0.9rem}
+.cat-btn:hover{background:#efefef}
+.cat-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Filters sidebar */
+.filters{margin-right:2rem;min-width:200px;padding-bottom:1rem}
+.filters hr{margin:1rem 0;border:0;border-top:1px solid #eee}
+
+
+
 /* Cart drawer */
 .cart-drawer{position:fixed;top:0;right:0;bottom:0;left:0;display:none;z-index:1000}
 .cart-drawer-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.5)}
