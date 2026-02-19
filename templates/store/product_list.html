@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <aside class="filters">
+    <h4>Categories</h4>
+    <div class="category-buttons">
+      <button class="cat-btn" data-category="all">All</button>
+      {% for c in categories %}
+        <button class="cat-btn" data-category="{{ c.slug }}">{{ c.name }}</button>
+      {% endfor %}
+    </div>
+  </aside>
+  <section class="products">
+    <div class="product-grid">
+    {% for p in products %}
+      <article class="product-card" data-category="{{ p.category.slug }}" role="article">
+        <a href="{{ p.get_absolute_url }}" aria-label="View {{ p.name }}">
+          <img class="lazy" data-src="{% if p.image %}{{ p.image.url }}{% else %}/static/images/placeholder.png{% endif %}" src="/static/images/placeholder.png" alt="{{ p.name }}">
+          <h3 class="title">{{ p.name }}</h3>
+        </a>
+        <div class="meta">
+          <p class="price">${{ p.get_price }}</p>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+  <div class="pagination">{{ products.paginator.num_pages }} pages</div>
+</div>
+{% endblock %}

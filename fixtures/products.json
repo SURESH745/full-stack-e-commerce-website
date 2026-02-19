@@ -1,0 +1,193 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Clothing",
+      "slug": "clothing",
+      "image": "",
+      "description": "Apparel and clothing items"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Electronics",
+      "slug": "electronics",
+      "image": "",
+      "description": "Gadgets and electronics"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "Home",
+      "slug": "home",
+      "image": "",
+      "description": "Home and living"
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Classic Tee",
+      "slug": "classic-tee",
+      "description": "Comfortable cotton t-shirt",
+      "price": "19.99",
+      "discount_price": "14.99",
+      "stock": 50,
+      "image": "",
+      "rating": "4.50",
+      "created_at": "2026-02-19T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Denim Jacket",
+      "slug": "denim-jacket",
+      "description": "Stylish denim jacket",
+      "price": "79.99",
+      "discount_price": null,
+      "stock": 20,
+      "image": "",
+      "rating": "4.80",
+      "created_at": "2026-02-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 3,
+    "fields": {
+      "category": 2,
+      "name": "Wireless Headphones",
+      "slug": "wireless-headphones",
+      "description": "Noise-cancelling wireless headphones",
+      "price": "129.99",
+      "discount_price": "99.99",
+      "stock": 15,
+      "image": "",
+      "rating": "4.70",
+      "created_at": "2026-02-15T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "name": "Smartwatch",
+      "slug": "smartwatch",
+      "description": "Fitness and notifications on your wrist",
+      "price": "199.99",
+      "discount_price": "179.99",
+      "stock": 10,
+      "image": "",
+      "rating": "4.40",
+      "created_at": "2026-02-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "category": 3,
+      "name": "Ceramic Vase",
+      "slug": "ceramic-vase",
+      "description": "Decorative ceramic vase",
+      "price": "39.99",
+      "discount_price": null,
+      "stock": 30,
+      "image": "",
+      "rating": "4.20",
+      "created_at": "2026-02-05T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "category": 3,
+      "name": "LED Lamp",
+      "slug": "led-lamp",
+      "description": "Energy-saving LED desk lamp",
+      "price": "24.99",
+      "discount_price": "19.99",
+      "stock": 40,
+      "image": "",
+      "rating": "4.30",
+      "created_at": "2026-01-20T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "category": 1,
+      "name": "Sneakers",
+      "slug": "sneakers",
+      "description": "Comfortable everyday sneakers",
+      "price": "59.99",
+      "discount_price": "49.99",
+      "stock": 25,
+      "image": "",
+      "rating": "4.60",
+      "created_at": "2026-01-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 8,
+    "fields": {
+      "category": 2,
+      "name": "Portable Charger",
+      "slug": "portable-charger",
+      "description": "High-capacity USB power bank",
+      "price": "29.99",
+      "discount_price": null,
+      "stock": 60,
+      "image": "",
+      "rating": "4.10",
+      "created_at": "2026-01-05T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 9,
+    "fields": {
+      "category": 3,
+      "name": "Throw Pillow",
+      "slug": "throw-pillow",
+      "description": "Soft decorative pillow",
+      "price": "15.99",
+      "discount_price": null,
+      "stock": 70,
+      "image": "",
+      "rating": "4.00",
+      "created_at": "2025-12-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 10,
+    "fields": {
+      "category": 1,
+      "name": "Baseball Cap",
+      "slug": "baseball-cap",
+      "description": "Classic adjustable cap",
+      "price": "12.99",
+      "discount_price": null,
+      "stock": 100,
+      "image": "",
+      "rating": "3.90",
+      "created_at": "2025-11-15T00:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if cart and cart.items.exists %}
+  <div id="cart-content">
+    <!-- table view for full page -->
+    <table class="cart-table">
+      <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+        {% for item in cart.items.all %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>
+              <form class="update-qty" data-id="{{ item.id }}">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="0">
+                <button>Update</button>
+              </form>
+            </td>
+            <td>${{ item.price }}</td>
+            <td class="item-total">${{ item.total_price }}</td>
+            <td><button class="remove-item" data-id="{{ item.id }}">Remove</button></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- simplified list view for cart drawer -->
+    <div class="cart-items-list" aria-live="polite">
+      {% for item in cart.items.all %}
+        <div class="cart-item" data-id="{{ item.id }}">
+          <img src="{% if item.product.image %}{{ item.product.image.url }}{% else %}/static/images/placeholder.png{% endif %}" alt="{{ item.product.name }}">
+          <div class="cart-item-meta">
+            <div class="cart-item-name">{{ item.product.name }}</div>
+            <div class="qty-controls">
+              <button class="qty-decrease" aria-label="Decrease quantity">-</button>
+              <input class="qty-input" type="number" value="{{ item.quantity }}" min="1">
+              <button class="qty-increase" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="cart-item-price">${{ item.total_price }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <p id="cart-total" class="cart-total">Total: ${{ cart.total }}</p>
+    <a href="/orders/checkout/" class="checkout-btn">Proceed to Checkout</a>
+  </div>
+{% else %}
+  <div id="cart-content"><p>Your cart is empty.</p></div>
+{% endif %}
+
+{% endblock %}

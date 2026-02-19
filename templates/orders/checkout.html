@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Checkout</h2>
+<form method="post">
+  {% csrf_token %}
+  <label>Shipping Address</label>
+  <textarea name="shipping_address"></textarea>
+  <button type="submit">Pay with Stripe</button>
+</form>
+
+{% endblock %}

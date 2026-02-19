@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Orders</h2>
+{% if orders %}
+  <ul>
+    {% for o in orders %}
+      <li>Order {{ o.id }} — {{ o.status }} — ${{ o.total_price }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No orders yet.</p>
+{% endif %}
+
+{% endblock %}
