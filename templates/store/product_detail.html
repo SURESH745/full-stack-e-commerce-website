@@ -2,13 +2,13 @@
 {% block content %}
 <div class="product-detail">
   <div class="gallery">
-    <img id="main-image" class="zoomable" loading="lazy" src="{% if product.image %}{{ product.image.url }}{% else %}/static/images/placeholder.png{% endif %}" alt="{{ product.name }}">
+    <img id="main-image" class="zoomable" loading="lazy" data-fullsrc="{% if product.image %}{{ product.image.url }}{% else %}/static/images/placeholder.png{% endif %}" src="{% if product.image %}{{ product.image.url }}{% else %}/static/images/placeholder.png{% endif %}" alt="{{ product.name }}">
     <div class="thumbnails">
       {% if product.image %}
-        <img class="thumb lazy" src="/static/images/placeholder.png" data-src="{{ product.image.url }}">
+        <img class="thumb lazy" src="/static/images/placeholder.png" data-src="{{ product.image.url }}" aria-label="Thumbnail">
       {% endif %}
       {% for img in product.images.all %}
-        <img class="thumb lazy" src="/static/images/placeholder.png" data-src="{{ img.image.url }}">
+        <img class="thumb lazy" src="/static/images/placeholder.png" data-src="{{ img.image.url }}" aria-label="Thumbnail">
       {% endfor %}
     </div>
   </div>
